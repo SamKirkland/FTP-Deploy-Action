@@ -43,7 +43,7 @@ jobs:
 2. Select the `Actions` tab
 3. Select `Blank workflow file` or `Set up a workflow yourself`, if you don't see these options manually create a yaml file `Your_Project/.github/workflows/main.yml`
 4. Paste the example above into your yaml file and save
-5. Now you need to add a key to the `secrets` section in your project. To add a `secret` go to the `Settings` tab in your project then select `Secrets`. Add a new `Secret` for `password`
+5. In your repository, go to **Settings** → **Secrets and variables** → **Actions**. Click **New repository secret**, name it `ftp_password`, enter your FTP password as the value, and click **Add secret**.
 6. Update your yaml file settings
 7. If you appreciate this github action give it a :star: or show off with one of the [badges below](#badge).
 
@@ -52,8 +52,7 @@ jobs:
 ### Settings
 Keys can be added directly to your .yml config file or referenced from your project `Secrets` storage.
 
-To add a `secret` go to the `Settings` tab in your project then select `Secrets`.
-I strongly recommend you store your `password` as a secret.
+Store your FTP password as a [repository secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets). The example above passes `secrets.ftp_password` to the action’s `password` input. If you choose another secret name, update the workflow reference to match.
 
 | Key Name                | Required | Example                       | Default Value                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |-------------------------|----------|-------------------------------|-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
